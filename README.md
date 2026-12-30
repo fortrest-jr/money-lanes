@@ -2,15 +2,19 @@
 
 Timeline Sankey visualizer and starter cash-flow simulator for personal finance plans.
 
+![Sample cash-flow diagram](docs/demo.png)
+
 - Tracks **each currency separately** (sizing rates affect ribbon width only, never totals).
 - Compiles a portable `flows.json` journal into a **single standalone HTML file** with zero external assets.
 - Includes light and dark themes, scenario switching, period tabs, draggable group bands, lane highlighting, and tooltips.
-- Ships with a **starter daily simulator** (`moneylanes.sim`), CSV and experimental `hledger` importers, and an **AI-agent starter kit** (`AGENTS.md` + `templates/`).
+- Ships with a **starter daily simulator** (`moneylanes.sim`), a CSV importer, and an **AI-agent starter kit** (`AGENTS.md` + `templates/`).
 - Zero runtime dependencies (Python ≥ 3.12 stdlib only).
 
 Russian documentation: [README.ru.md](README.ru.md).
 
 ## Quick start
+
+Requires [`uv`](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
 uv run moneylanes demo -o out/demo.html
@@ -32,9 +36,6 @@ uv run moneylanes build path/to/flows.json -o out/report.html
 
 # Convert a generic transfers CSV into flows.json
 uv run moneylanes import-csv examples/demo/transfers.csv -o out/csv_flows.json --base EUR --rate USD=0.92
-
-# Convert `hledger print -O csv` (2-posting transactions only; experimental)
-uv run moneylanes import-hledger forecast.csv -o out/hl_flows.json --base EUR --rate USD=0.92
 ```
 
 ## Documentation
@@ -59,7 +60,6 @@ uvx ruff format --check .
 ## Limitations
 
 - `moneylanes.sim` is a simplified daily model (monthly 1st-of-month capitalization, no bank-specific fees, tax brackets, or tier rules). Extend it in `private/` for your own banks.
-- The `hledger` importer supports 2-posting transactions only and has not been validated against every `hledger` CLI version.
 - Scenarios replace interactive JS sliders: build multiple scenarios in `flows.json` to compare "what-if" options side by side.
 
 ## License
