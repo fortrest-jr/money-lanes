@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from moneylanes.bundle import build_html_file
-from moneylanes.importers import import_csv_file, import_hledger_csv_file
+from moneylanes.importers import import_csv_file
 
 
 def _parse_rates(items: list[str] | None) -> dict[str, float]:
@@ -25,21 +25,6 @@ def _cmd_build(args: argparse.Namespace) -> int:
 
 def _cmd_import_csv(args: argparse.Namespace) -> int:
     doc = import_csv_file(
-        Path(args.csv),
-        title=args.title,
-        locale=args.locale,
-        base_currency=args.base,
-        rates=_parse_rates(args.rate),
-    )
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {out}")
-    return 0
-
-
-def _cmd_import_hledger(args: argparse.Namespace) -> int:
-    doc = import_hledger_csv_file(
         Path(args.csv),
         title=args.title,
         locale=args.locale,
@@ -86,15 +71,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_csv.add_argument("--base", default=None, help="Base sizing currency code")
     p_csv.add_argument("--rate", action="append", help="Sizing rate in CUR=VALUE form")
     p_csv.set_defaults(func=_cmd_import_csv)
-
-    p_hl = sub.add_parser("import-hledger", help="Convert hledger print -O csv into flows.json")
-    p_hl.add_argument("csv", help="Path to hledger CSV file")
-    p_hl.add_argument("-o", "--output", required=True, help="Output flows.json path")
-    p_hl.add_argument("--title", default="Imported hledger Forecast")
-    p_hl.add_argument("--locale", default="en")
-    p_hl.add_argument("--base", default=None, help="Base sizing currency code")
-    p_hl.add_argument("--rate", action="append", help="Sizing rate in CUR=VALUE form")
-    p_hl.set_defaults(func=_cmd_import_hledger)
 
     p_demo = sub.add_parser("demo", help="Generate the built-in synthetic demo")
     p_demo.add_argument("-o", "--output", default="out/demo.html", help="Output HTML path")

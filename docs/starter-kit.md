@@ -27,21 +27,7 @@ Account prefixes `Income:` and `Expense:`/`Expenses:` set the account kind autom
 
 > **Opening balances:** `import-csv` emits `"opening": {}` because a transfer log has no initial snapshots. Fill in `opening` in the generated `flows.json` before building, or spending from pre-existing balances will trigger negative-balance warnings.
 
-### Option B: `hledger` forecast (experimental)
-
-Export forecasted 2-posting transactions from `hledger` and convert them:
-
-```bash
-hledger -f forecast.journal print --forecast -O csv > private/hledger.csv
-uv run moneylanes import-hledger private/hledger.csv -o private/flows.json --base EUR --rate USD=0.92
-uv run moneylanes build private/flows.json -o private/report.html
-```
-
-Split transactions with more than 2 postings are rejected with the offending `txnidx`.
-
-> **Opening balances:** `import-hledger` also emits `"opening": {}`. Add starting balances for asset accounts in `flows.json` before running `moneylanes build`.
-
-### Option C: Python simulation (`moneylanes.sim`)
+### Option B: Python simulation (`moneylanes.sim`)
 
 Copy `examples/demo/build_demo.py` to `private/model.py` and customize:
 
