@@ -5,6 +5,21 @@ from moneylanes.sim.engine import SimResult
 from moneylanes.sim.model import Account
 
 
+def _is_ru(locale: str) -> bool:
+    return locale.lower().startswith("ru")
+
+
+def _interest_label(currency: str, locale: str) -> str:
+    return f"Проценты ({currency})" if _is_ru(locale) else f"Interest ({currency})"
+
+
+def _interest_note(note: str, locale: str) -> str:
+    prefix = "Monthly interest: "
+    if _is_ru(locale) and note.startswith(prefix):
+        return f"Ежемесячные проценты: {note.removeprefix(prefix)}"
+    return note
+
+
 def to_flows(
     results: list[SimResult] | tuple[SimResult, ...],
     title: str,
@@ -45,11 +60,12 @@ def to_flows(
             if target_group is None:
                 target_group = "interest"
                 if target_group not in group_ids:
-                    merged_groups.insert(0, {"id": target_group, "label": "Interest", "sub": ""})
+                    group_label = "Проценты" if _is_ru(locale) else "Interest"
+                    merged_groups.insert(0, {"id": target_group, "label": group_label, "sub": ""})
                     group_ids.add(target_group)
             accounts_map[int_acc.id] = Account(
                 id=int_acc.id,
-                label=int_acc.label,
+                label=_interest_label(int_acc.currency, locale),
                 group=target_group,
                 currency=int_acc.currency,
                 kind="income",
@@ -77,7 +93,7 @@ def to_flows(
                 "from": tx.from_,
                 "to": tx.to,
                 "amount": round(tx.amount, 2),
-                "note": tx.note,
+                "note": _interest_note(tx.note, locale),
             }
             if tx.to_amount is not None:
                 entry["to_amount"] = round(tx.to_amount, 2)
@@ -88,10 +104,15 @@ def to_flows(
             for ann in res.scenario.annotations
         ]
         for v in res.violations:
+            text = (
+                f"{v.label}: ниже {v.min_value:g} {v.currency} (мин. {v.min_seen:g})"
+                if _is_ru(locale)
+                else f"{v.label} below {v.min_value:g} {v.currency} (min {v.min_seen:g})"
+            )
             annotations_out.append(
                 {
                     "date": v.first_date.isoformat(),
-                    "text": f"{v.label} below {v.min_value:g} {v.currency} (min {v.min_seen:g})",
+                    "text": text,
                     "level": "warn",
                 }
             )

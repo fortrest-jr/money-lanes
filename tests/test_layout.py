@@ -186,3 +186,22 @@ def test_pre_period_overdraft_updates_opening_balance_without_error() -> None:
     feb = vm["scenarios"][0]["periods"][0]
     assert feb["balances"]["chk"] == pytest.approx(2200.0)
     assert feb["annotations"] == []
+
+
+def test_russian_locale_localizes_auto_strings() -> None:
+    raw = _make_doc(
+        [
+            {"date": "2030-01-05", "from": "chk", "to": "rent", "amount": 2200},
+            {"date": "2030-01-05", "from": "salary", "to": "sav", "amount": 100},
+            {"date": "2030-01-10", "from": "salary", "to": "chk", "amount": 2900},
+        ]
+    )
+    raw["locale"] = "ru"
+    doc = parse_flows(raw)
+    vm = build_view_model(doc)
+    jan = vm["scenarios"][0]["periods"][0]
+    warns = [a["text"] for a in jan["annotations"] if a["level"] == "warn"]
+    assert any("Отрицательный остаток на Checking" in w for w in warns)
+    carry_notes = [lk["note"] for lk in jan["links"] if lk["kind"] == "carry"]
+    assert any(n.startswith("Конечный остаток:") for n in carry_notes)
+    assert any(n.startswith("Перенос остатка:") for n in carry_notes)

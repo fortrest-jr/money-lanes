@@ -126,3 +126,41 @@ def test_overdraft_emits_layout_warning(base_accounts: tuple[Account, ...]) -> N
     warns = [a for a in vm["scenarios"][0]["periods"][0]["annotations"] if a["level"] == "warn"]
     assert len(warns) == 1
     assert "Checking" in warns[0]["text"]
+
+
+def test_to_flows_localizes_russian_auto_strings(base_accounts: tuple[Account, ...]) -> None:
+    scenario = Scenario(
+        id="ru",
+        label="RU",
+        accounts=base_accounts,
+        opening={"checking": 400.0, "savings": 3650.0, "usd_wallet": 0.0},
+        events=(Transfer(date(2030, 1, 10), "checking", "rent", 200.0, note="Аренда"),),
+        start=date(2030, 1, 1),
+        end=date(2030, 2, 15),
+        checks=(MinBalance("Резерв", "EUR", 5000.0, accounts=("checking", "savings")),),
+    )
+    res = run(scenario)
+    flows = to_flows(
+        [res],
+        title="План",
+        groups=[
+            {"id": "income", "label": "Доход"},
+            {"id": "north", "label": "Банк"},
+            {"id": "cash", "label": "Наличные"},
+            {"id": "spending", "label": "Расходы"},
+        ],
+        currencies={
+            "EUR": {"symbol": "€", "position": "suffix"},
+            "USD": {"symbol": "$", "position": "prefix"},
+        },
+        sizing={"base": "EUR", "rates": {"USD": 0.9}},
+        locale="ru",
+    )
+    interest_acc = next(a for a in flows["accounts"] if a["id"] == "interest_eur")
+    assert interest_acc["label"] == "Проценты (EUR)"
+    interest_tx = next(
+        tx for tx in flows["scenarios"][0]["transfers"] if tx["from"] == "interest_eur"
+    )
+    assert interest_tx["note"].startswith("Ежемесячные проценты:")
+    warn = next(a for a in flows["scenarios"][0]["annotations"] if a["level"] == "warn")
+    assert "ниже 5000 EUR (мин." in warn["text"]

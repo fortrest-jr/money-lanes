@@ -19,6 +19,7 @@
       startCol: 'Start',
       endCol: 'End',
       totalPrefix: 'Total',
+      minLabel: 'min',
       separateBadge: 'separate currencies',
       warningBadge: 'Warning',
       groupShares: 'Group shares',
@@ -40,6 +41,7 @@
       startCol: 'Старт',
       endCol: 'Итог',
       totalPrefix: 'Итого',
+      minLabel: 'мин.',
       separateBadge: 'валюты отдельно',
       warningBadge: 'Внимание',
       groupShares: 'Доли групп',
@@ -494,7 +496,7 @@
         </div>`
       ).join('');
       const kpiCells = (period.kpis || []).map(k =>
-        `<div class="kpi-cell" title="${k.min !== null ? 'min: ' + esc(fmtMoney(k.min, k.currency, false)) : ''}">
+        `<div class="kpi-cell" title="${k.min !== null ? esc(T.minLabel) + ': ' + esc(fmtMoney(k.min, k.currency, false)) : ''}">
           <span class="kpi-lbl">${esc(k.label)}</span>
           <span class="kpi-val tabular" style="color:${k.warn ? 'var(--warning)' : 'var(--success)'}">${esc(fmtMoney(k.value, k.currency, true))}</span>
         </div>`

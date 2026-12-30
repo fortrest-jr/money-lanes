@@ -56,21 +56,31 @@ def _bucket_dates(unique_dates: list[date], max_columns: int) -> list[list[date]
     return buckets
 
 
+def _is_ru(locale: str) -> bool:
+    return locale.lower().startswith("ru")
+
+
 def _apply_transfer_to_balances(
     tx: TransferSpec,
     accounts_by_id: dict[str, AccountSpec],
     balances: dict[str, float],
     overdrafts: list[AnnotationSpec] | None = None,
+    locale: str = "en",
 ) -> None:
     src = accounts_by_id[tx.from_id]
     dst = accounts_by_id[tx.to_id]
     if src.kind == "asset":
         balances[src.id] -= tx.amount
         if overdrafts is not None and balances[src.id] < -EPS and not src.allow_negative:
+            text = (
+                f"Отрицательный остаток на {src.label}: {balances[src.id]:.2f} {src.currency}"
+                if _is_ru(locale)
+                else f"Negative balance on {src.label}: {balances[src.id]:.2f} {src.currency}"
+            )
             overdrafts.append(
                 AnnotationSpec(
                     date=tx.date,
-                    text=f"Negative balance on {src.label}: {balances[src.id]:.2f} {src.currency}",
+                    text=text,
                     level="warn",
                 )
             )
@@ -225,6 +235,11 @@ def _build_period_view(
                         if columns[prev]["to"] != b_end.isoformat()
                         else b_end.isoformat()
                     )
+                    carry_note = (
+                        f"Перенос остатка: {acc.label}"
+                        if _is_ru(doc.locale)
+                        else f"Balance carried forward: {acc.label}"
+                    )
                     add_link(
                         src_id=src_nid,
                         dst_id=dst_nid,
@@ -233,7 +248,7 @@ def _build_period_view(
                         to_amount=carry,
                         to_currency=acc.currency,
                         date_str=date_lbl,
-                        note=f"Balance carried forward: {acc.label}",
+                        note=carry_note,
                         kind="carry",
                     )
                     carried_from_prev[aid] = True
@@ -264,7 +279,9 @@ def _build_period_view(
                 note=tx.note or f"{src.label} → {dst.label}",
                 kind="transfer",
             )
-            _apply_transfer_to_balances(tx, accounts_by_id, balances, period_auto)
+            _apply_transfer_to_balances(
+                tx, accounts_by_id, balances, period_auto, locale=doc.locale
+            )
 
         for aid in touched_assets:
             if aid in carried_from_prev or in_totals[aid] > EPS or balances[aid] > EPS:
@@ -289,6 +306,11 @@ def _build_period_view(
         if prev is not None and prev < last_col_idx and balances[acc.id] > EPS:
             src_nid = ensure_node(acc, prev)
             dst_nid = ensure_node(acc, last_col_idx, role="end")
+            end_note = (
+                f"Конечный остаток: {acc.label}"
+                if _is_ru(doc.locale)
+                else f"Ending balance: {acc.label}"
+            )
             add_link(
                 src_id=src_nid,
                 dst_id=dst_nid,
@@ -297,7 +319,7 @@ def _build_period_view(
                 to_amount=balances[acc.id],
                 to_currency=acc.currency,
                 date_str=period.end.isoformat(),
-                note=f"Ending balance: {acc.label}",
+                note=end_note,
                 kind="carry",
             )
             last_col[acc.id] = last_col_idx
