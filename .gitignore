@@ -1,0 +1,11 @@
+private/
+*.private.*
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+out/
+dist/
+/*.html
+!src/moneylanes/viz/index.html
