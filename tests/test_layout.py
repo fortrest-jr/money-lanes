@@ -171,3 +171,18 @@ def test_same_column_passthrough_conserves_node_balance() -> None:
         if node["kind"] == "asset" and 0 < node["col"] < last_col:
             assert in_sum[node["id"]] == pytest.approx(out_sum[node["id"]], abs=1e-6)
     assert jan["balances"]["chk"] == pytest.approx(1700.0)
+
+
+def test_pre_period_overdraft_updates_opening_balance_without_error() -> None:
+    raw = _make_doc(
+        [
+            {"date": "2030-01-05", "from": "chk", "to": "rent", "amount": 2200},
+            {"date": "2030-02-05", "from": "salary", "to": "chk", "amount": 2900},
+        ]
+    )
+    raw["periods"] = [{"id": "feb", "label": "Feb", "start": "2030-02-01", "end": "2030-02-28"}]
+    doc = parse_flows(raw)
+    vm = build_view_model(doc)
+    feb = vm["scenarios"][0]["periods"][0]
+    assert feb["balances"]["chk"] == pytest.approx(2200.0)
+    assert feb["annotations"] == []

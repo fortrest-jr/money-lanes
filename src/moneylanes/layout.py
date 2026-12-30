@@ -60,13 +60,13 @@ def _apply_transfer_to_balances(
     tx: TransferSpec,
     accounts_by_id: dict[str, AccountSpec],
     balances: dict[str, float],
-    overdrafts: list[AnnotationSpec],
+    overdrafts: list[AnnotationSpec] | None = None,
 ) -> None:
     src = accounts_by_id[tx.from_id]
     dst = accounts_by_id[tx.to_id]
     if src.kind == "asset":
         balances[src.id] -= tx.amount
-        if balances[src.id] < -EPS and not src.allow_negative:
+        if overdrafts is not None and balances[src.id] < -EPS and not src.allow_negative:
             overdrafts.append(
                 AnnotationSpec(
                     date=tx.date,
@@ -85,7 +85,6 @@ def _build_period_view(
     period: PeriodSpec,
     opening_balances: dict[str, float],
     period_transfers: list[TransferSpec],
-    auto_annotations: list[AnnotationSpec],
     accounts_by_id: dict[str, AccountSpec],
     group_index: dict[str, int],
     groups_by_id: dict[str, GroupSpec],
@@ -381,7 +380,7 @@ def _build_period_view(
 
     period_annotations = [
         {"date": ann.date.isoformat(), "text": ann.text, "level": ann.level}
-        for ann in list(scenario.annotations) + auto_annotations + period_auto
+        for ann in list(scenario.annotations) + period_auto
         if period.start <= ann.date <= period.end
     ]
     period_annotations.sort(key=lambda item: (item["date"], 0 if item["level"] == "warn" else 1))
@@ -432,15 +431,12 @@ def build_view_model(doc: FlowsDocument) -> dict[str, Any]:
             if acc.kind == "asset"
         }
         sorted_transfers = sorted(scenario.transfers, key=lambda tx: tx.date)
-        auto_annotations: list[AnnotationSpec] = []
         cursor = 0
         period_views: list[dict[str, Any]] = []
 
         for period in periods:
             while cursor < len(sorted_transfers) and sorted_transfers[cursor].date < period.start:
-                _apply_transfer_to_balances(
-                    sorted_transfers[cursor], accounts_by_id, balances, auto_annotations
-                )
+                _apply_transfer_to_balances(sorted_transfers[cursor], accounts_by_id, balances)
                 cursor += 1
             period_txs: list[TransferSpec] = []
             while cursor < len(sorted_transfers) and sorted_transfers[cursor].date <= period.end:
@@ -452,7 +448,6 @@ def build_view_model(doc: FlowsDocument) -> dict[str, Any]:
                 period=period,
                 opening_balances=balances,
                 period_transfers=period_txs,
-                auto_annotations=[],
                 accounts_by_id=accounts_by_id,
                 group_index=group_index,
                 groups_by_id=groups_by_id,

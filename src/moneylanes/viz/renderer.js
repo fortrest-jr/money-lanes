@@ -98,9 +98,16 @@
     const sign = amount < 0 ? '−' : '';
     let body;
     if (compact) {
-      if (abs >= 1e6) body = (abs / 1e6).toFixed(2).replace('.', langKey === 'ru' ? ',' : '.') + 'M';
-      else if (abs >= 1e3) body = Math.round(abs / 1e3) + 'k';
-      else body = numFmt.format(abs);
+      const sep = langKey === 'ru' ? ',' : '.';
+      if (abs >= 1e6) {
+        body = (abs / 1e6).toFixed(2).replace('.', sep) + 'M';
+      } else if (abs >= 1e5) {
+        body = Math.round(abs / 1e3) + 'k';
+      } else if (abs >= 1e3) {
+        body = (abs / 1e3).toFixed(1).replace(/\.0$/, '').replace('.', sep) + 'k';
+      } else {
+        body = numFmt.format(abs);
+      }
     } else {
       body = Math.abs(abs - Math.round(abs)) < 0.005 ? numFmt.format(Math.round(abs)) : decFmt.format(abs);
     }

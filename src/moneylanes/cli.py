@@ -56,7 +56,9 @@ def _cmd_import_hledger(args: argparse.Namespace) -> int:
 def _cmd_demo(args: argparse.Namespace) -> int:
     demo_flows = Path(__file__).resolve().parents[2] / "examples" / "demo" / "flows.json"
     if not demo_flows.exists():
-        raise ValueError(f"Demo flows file not found at {demo_flows}")
+        raise ValueError(
+            f"Demo flows file not found at {demo_flows}; run from a repository checkout."
+        )
     if args.flows_out:
         flows_out = Path(args.flows_out)
         flows_out.parent.mkdir(parents=True, exist_ok=True)
