@@ -1,0 +1,595 @@
+{
+  "title": "Sample Household Cash Flow (Q1 2030)",
+  "subtitle": "Synthetic demo built with moneylanes.sim — EUR and USD tracked separately.",
+  "locale": "en",
+  "start": "2030-01-01",
+  "end": "2030-03-31",
+  "currencies": {
+    "EUR": {
+      "symbol": "€",
+      "position": "suffix"
+    },
+    "USD": {
+      "symbol": "$",
+      "position": "prefix"
+    }
+  },
+  "sizing": {
+    "base": "EUR",
+    "rates": {
+      "USD": 0.92
+    }
+  },
+  "groups": [
+    {
+      "id": "income",
+      "label": "Income",
+      "sub": "inflows"
+    },
+    {
+      "id": "cash",
+      "label": "Cash",
+      "sub": "wallet"
+    },
+    {
+      "id": "north",
+      "label": "North Bank",
+      "sub": "daily + savings"
+    },
+    {
+      "id": "river",
+      "label": "River Bank",
+      "sub": "term deposit"
+    },
+    {
+      "id": "spending",
+      "label": "Spending",
+      "sub": "expenses"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "salary",
+      "label": "Salary",
+      "group": "income",
+      "currency": "EUR",
+      "kind": "income"
+    },
+    {
+      "id": "side_gig",
+      "label": "Side gig",
+      "group": "income",
+      "currency": "USD",
+      "kind": "income"
+    },
+    {
+      "id": "checking",
+      "label": "Checking",
+      "group": "north",
+      "currency": "EUR",
+      "kind": "asset"
+    },
+    {
+      "id": "savings",
+      "label": "Savings 3%",
+      "group": "north",
+      "currency": "EUR",
+      "kind": "asset"
+    },
+    {
+      "id": "deposit",
+      "label": "Deposit 4%",
+      "group": "river",
+      "currency": "EUR",
+      "kind": "asset"
+    },
+    {
+      "id": "usd_wallet",
+      "label": "USD wallet",
+      "group": "cash",
+      "currency": "USD",
+      "kind": "asset"
+    },
+    {
+      "id": "rent",
+      "label": "Rent",
+      "group": "spending",
+      "currency": "EUR",
+      "kind": "expense"
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries",
+      "group": "spending",
+      "currency": "EUR",
+      "kind": "expense"
+    },
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "group": "spending",
+      "currency": "EUR",
+      "kind": "expense"
+    },
+    {
+      "id": "interest_eur",
+      "label": "Interest (EUR)",
+      "group": "income",
+      "currency": "EUR",
+      "kind": "income"
+    }
+  ],
+  "opening": {
+    "checking": 1250.0,
+    "savings": 3400.0,
+    "deposit": 2700.0,
+    "usd_wallet": 400.0
+  },
+  "periods": "monthly",
+  "max_columns": 7,
+  "kpis": [
+    {
+      "label": "Emergency reserve",
+      "accounts": [
+        "savings"
+      ],
+      "currency": "EUR",
+      "min": 3000
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "base",
+      "label": "Base",
+      "transfers": [
+        {
+          "date": "2030-01-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-01-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-01-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-01-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-01-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        },
+        {
+          "date": "2030-02-01",
+          "from": "interest_eur",
+          "to": "savings",
+          "amount": 9.25,
+          "note": "Monthly interest: Savings 3%"
+        },
+        {
+          "date": "2030-02-01",
+          "from": "interest_eur",
+          "to": "deposit",
+          "amount": 9.17,
+          "note": "Monthly interest: Deposit 4%"
+        },
+        {
+          "date": "2030-02-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-02-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-02-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-02-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-02-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        },
+        {
+          "date": "2030-03-01",
+          "from": "interest_eur",
+          "to": "savings",
+          "amount": 9.68,
+          "note": "Monthly interest: Savings 3%"
+        },
+        {
+          "date": "2030-03-01",
+          "from": "interest_eur",
+          "to": "deposit",
+          "amount": 8.32,
+          "note": "Monthly interest: Deposit 4%"
+        },
+        {
+          "date": "2030-03-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-03-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-03-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-03-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-03-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        }
+      ],
+      "annotations": []
+    },
+    {
+      "id": "laptop",
+      "label": "Buy laptop in February",
+      "transfers": [
+        {
+          "date": "2030-01-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-01-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-01-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-01-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-01-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        },
+        {
+          "date": "2030-02-01",
+          "from": "interest_eur",
+          "to": "savings",
+          "amount": 9.25,
+          "note": "Monthly interest: Savings 3%"
+        },
+        {
+          "date": "2030-02-01",
+          "from": "interest_eur",
+          "to": "deposit",
+          "amount": 9.17,
+          "note": "Monthly interest: Deposit 4%"
+        },
+        {
+          "date": "2030-02-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-02-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-02-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-02-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-02-17",
+          "from": "savings",
+          "to": "checking",
+          "amount": 1250.0,
+          "note": "Top up for laptop"
+        },
+        {
+          "date": "2030-02-18",
+          "from": "checking",
+          "to": "laptop",
+          "amount": 1250.0,
+          "note": "Work laptop purchase"
+        },
+        {
+          "date": "2030-02-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        },
+        {
+          "date": "2030-03-01",
+          "from": "interest_eur",
+          "to": "savings",
+          "amount": 8.44,
+          "note": "Monthly interest: Savings 3%"
+        },
+        {
+          "date": "2030-03-01",
+          "from": "interest_eur",
+          "to": "deposit",
+          "amount": 8.32,
+          "note": "Monthly interest: Deposit 4%"
+        },
+        {
+          "date": "2030-03-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-03-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-03-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-03-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-03-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        }
+      ],
+      "annotations": [
+        {
+          "date": "2030-02-17",
+          "text": "Emergency reserve below 3000 EUR (min 2759.25)",
+          "level": "warn"
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "label": "Move savings to deposit",
+      "transfers": [
+        {
+          "date": "2030-01-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-01-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-01-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-01-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-01-18",
+          "from": "savings",
+          "to": "deposit",
+          "amount": 2250.0,
+          "note": "Move to 4% deposit"
+        },
+        {
+          "date": "2030-01-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        },
+        {
+          "date": "2030-02-01",
+          "from": "interest_eur",
+          "to": "savings",
+          "amount": 6.67,
+          "note": "Monthly interest: Savings 3%"
+        },
+        {
+          "date": "2030-02-01",
+          "from": "interest_eur",
+          "to": "deposit",
+          "amount": 12.62,
+          "note": "Monthly interest: Deposit 4%"
+        },
+        {
+          "date": "2030-02-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-02-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-02-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-02-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-02-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        },
+        {
+          "date": "2030-03-01",
+          "from": "interest_eur",
+          "to": "savings",
+          "amount": 4.48,
+          "note": "Monthly interest: Savings 3%"
+        },
+        {
+          "date": "2030-03-01",
+          "from": "interest_eur",
+          "to": "deposit",
+          "amount": 15.23,
+          "note": "Monthly interest: Deposit 4%"
+        },
+        {
+          "date": "2030-03-05",
+          "from": "salary",
+          "to": "checking",
+          "amount": 2900.0,
+          "note": "Monthly salary"
+        },
+        {
+          "date": "2030-03-08",
+          "from": "checking",
+          "to": "rent",
+          "amount": 1100.0,
+          "note": "Apartment rent"
+        },
+        {
+          "date": "2030-03-12",
+          "from": "side_gig",
+          "to": "usd_wallet",
+          "amount": 450.0,
+          "note": "Freelance payout"
+        },
+        {
+          "date": "2030-03-15",
+          "from": "checking",
+          "to": "groceries",
+          "amount": 550.0,
+          "note": "Groceries and utilities"
+        },
+        {
+          "date": "2030-03-20",
+          "from": "checking",
+          "to": "savings",
+          "amount": 600.0,
+          "note": "Monthly savings transfer"
+        }
+      ],
+      "annotations": [
+        {
+          "date": "2030-01-18",
+          "text": "Emergency reserve below 3000 EUR (min 1150)",
+          "level": "warn"
+        }
+      ]
+    }
+  ]
+}

@@ -109,7 +109,8 @@ def run(scenario: Scenario) -> SimResult:
             dst = accounts_by_id[tx.to]
             if src.currency != dst.currency and tx.to_amount is None:
                 raise ValueError(
-                    f"Scenario '{scenario.id}': cross-currency transfer {src.id}->{dst.id} requires to_amount"
+                    f"Scenario '{scenario.id}': cross-currency transfer "
+                    f"{src.id}->{dst.id} requires to_amount"
                 )
             if src.kind == "asset":
                 balances[src.id] -= tx.amount

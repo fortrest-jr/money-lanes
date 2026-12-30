@@ -252,7 +252,8 @@ def import_hledger_csv_text(
     for txnidx, postings in grouped.items():
         if len(postings) != 2:
             raise ValueError(
-                f"hledger transaction #{txnidx} has {len(postings)} postings; only 2-posting transactions are supported"
+                f"hledger transaction #{txnidx} has {len(postings)} postings; "
+                "only 2-posting transactions are supported"
             )
         parsed = []
         for p in postings:

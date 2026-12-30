@@ -218,7 +218,8 @@ def _parse_accounts(
         kind = item.get("kind", "asset")
         if kind not in VALID_KINDS:
             raise ValueError(
-                f"{ctx}: account '{aid}' has invalid kind '{kind}' (expected asset, income, or expense)"
+                f"{ctx}: account '{aid}' has invalid kind '{kind}' "
+                "(expected asset, income, or expense)"
             )
         color_raw = item.get("color")
         color = str(color_raw) if isinstance(color_raw, str) and color_raw.strip() else None
@@ -357,7 +358,8 @@ def _parse_transfer(
     if src.currency != dst.currency:
         if raw_to_amount is None:
             raise ValueError(
-                f"{ctx}: cross-currency transfer ({src.currency} -> {dst.currency}) requires 'to_amount'"
+                f"{ctx}: cross-currency transfer ({src.currency} -> {dst.currency}) "
+                "requires 'to_amount'"
             )
         to_amount = _parse_finite_number(raw_to_amount, "to_amount", ctx)
         if to_amount <= 0:
@@ -369,7 +371,8 @@ def _parse_transfer(
             parsed_to = _parse_finite_number(raw_to_amount, "to_amount", ctx)
             if not math.isclose(parsed_to, amount, rel_tol=0.0, abs_tol=1e-9):
                 raise ValueError(
-                    f"{ctx}: same-currency transfer ({src.currency}) has mismatched to_amount ({parsed_to} != {amount})"
+                    f"{ctx}: same-currency transfer ({src.currency}) has mismatched "
+                    f"to_amount ({parsed_to} != {amount})"
                 )
             to_amount = None
     note = str(raw.get("note", ""))

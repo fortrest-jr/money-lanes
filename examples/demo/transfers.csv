@@ -1,0 +1,10 @@
+date,from,to,amount,currency,to_amount,to_currency,note
+2030-01-05,Income:Salary,North Bank:Checking,2900,EUR,,,Monthly salary
+2030-01-08,North Bank:Checking,Expense:Rent,1100,EUR,,,Apartment rent
+2030-01-12,Income:Side gig,Cash:USD wallet,450,USD,,,Freelance payout
+2030-01-15,North Bank:Checking,Expense:Groceries,550,EUR,,,Groceries and utilities
+2030-01-20,North Bank:Checking,North Bank:Savings,600,EUR,,,Monthly savings transfer
+2030-01-22,North Bank:Checking,Cash:USD wallet,92,EUR,100,USD,Cash exchange
+2030-02-05,Income:Salary,North Bank:Checking,2900,EUR,,,Monthly salary
+2030-02-08,North Bank:Checking,Expense:Rent,1100,EUR,,,Apartment rent
+2030-02-15,North Bank:Checking,Expense:Groceries,550,EUR,,,Groceries and utilities
